@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitForge — Premium Workout Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F6F5F3;
+  --surface:#FFFFFF;
+  --surface2:#F0EFEC;
+  --border:#E2E0DB;
+  --border2:#D0CEC8;
+  --text:#111110;
+  --text2:#5A5955;
+  --text3:#9A9894;
+  --accent:#C4541A;
+  --accent-dim:#E8D3C8;
+  --accent-light:#FBF4F0;
+  --nav-h:64px;
+  --transition:0.22s ease;
+}
+[data-theme="dark"]{
+  --bg:#0D0D0B;
+  --surface:#161614;
+  --surface2:#1E1E1C;
+  --border:#2C2C28;
+  --border2:#3C3C38;
+  --text:#F0EFEC;
+  --text2:#9A9894;
+  --text3:#5A5955;
+  --accent:#D4631E;
+  --accent-dim:#3A1E10;
+  --accent-light:#1A100A;
+}
+
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-weight:400;
+  line-height:1.6;
+  min-height:100vh;
+  overflow-x:hidden;
+  transition:background var(--transition),color var(--transition);
+}
+
+/* ─── TYPOGRAPHY ─── */
+.display{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.05;letter-spacing:-0.02em}
+h1.display{font-size:clamp(4rem,10vw,9rem)}
+h2.display{font-size:clamp(2.2rem,5vw,4rem)}
+h3.display{font-size:clamp(1.6rem,3vw,2.4rem)}
+.label{font-size:0.7rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3)}
+.body-sm{font-size:0.85rem;color:var(--text2);line-height:1.5}
+
+/* ─── NAV ─── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:var(--nav-h);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(1.5rem,4vw,3rem);
+  background:rgba(var(--bg-raw,246,245,243),0.85);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  transition:background var(--transition),border-color var(--transition);
+}
+[data-theme="dark"] #nav{background:rgba(13,13,11,0.85)}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-weight:600;letter-spacing:-0.02em;
+  color:var(--text);text-decoration:none;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:0}
+.nav-link{
+  font-size:0.75rem;font-weight:500;letter-spacing:0.05em;
+  color:var(--text2);text-decoration:none;
+  padding:0.4rem 0.9rem;border-radius:2px;
+  transition:color var(--transition);cursor:pointer;border:none;background:none;
+  font-family:'DM Sans',sans-serif;
+}
+.nav-link:hover{color:var(--text)}
+.nav-right{display:flex;align-items:center;gap:0.75rem}
+.theme-btn{
+  width:36px;height:36px;border-radius:50%;
+  border:1px solid var(--border2);
+  background:var(--surface2);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  color:var(--text2);transition:all var(--transition);
+  font-size:0.85rem;
+}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+.setup-status{
+  font-size:0.7rem;font-weight:600;letter-spacing:0.08em;
+  padding:0.3rem 0.75rem;border-radius:99px;
+  background:var(--accent-dim);color:var(--accent);
+  border:1px solid transparent;
+  cursor:pointer;transition:all var(--transition);
+  font-family:'DM Sans',sans-serif;
+}
+.setup-status:hover{border-color:var(--accent)}
+
+/* ─── SECTIONS ─── */
+.section{padding:clamp(5rem,10vw,8rem) clamp(1.5rem,4vw,3rem)}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-header{margin-bottom:clamp(2.5rem,5vw,4rem)}
+.section-num{font-size:0.65rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:0.75rem;display:block}
+.section-divider{width:40px;height:1px;background:var(--accent);margin:1.5rem 0 2rem}
+
+/* ─── HERO ─── */
+#hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:calc(var(--nav-h) + 4rem) clamp(1.5rem,4vw,3rem) 6rem;
+  position:relative;overflow:hidden;
+}
+.hero-inner{max-width:1200px;margin:0 auto;width:100%}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--text3);margin-bottom:2rem;
+}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
+.hero-title{margin-bottom:0}
+.hero-title em{color:var(--accent);font-style:italic}
+.hero-sub{
+  font-size:clamp(1rem,2vw,1.2rem);color:var(--text2);max-width:520px;
+  margin-top:1.5rem;margin-bottom:3rem;font-weight:300;line-height:1.7;
+}
+.hero-actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.75rem 1.75rem;border-radius:3px;
+  font-size:0.8rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;
+  cursor:pointer;transition:all var(--transition);border:1px solid transparent;
+  font-family:'DM Sans',sans-serif;text-decoration:none;
+}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{opacity:0.88;transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--text);border-color:var(--border2)}
+.btn-outline:hover{border-color:var(--text);background:var(--surface2)}
+.btn-sm{padding:0.5rem 1.1rem;font-size:0.72rem}
+.hero-stats{
+  display:flex;gap:3rem;margin-top:5rem;padding-top:3rem;
+  border-top:1px solid var(--border);
+}
+.hero-stat .num{
+  font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;
+  color:var(--text);line-height:1;
+}
+.hero-stat .lbl{font-size:0.72rem;color:var(--text3);margin-top:0.3rem;letter-spacing:0.06em}
+.hero-bg-text{
+  position:absolute;right:-2%;bottom:5%;
+  font-family:'Cormorant Garamond',serif;font-size:clamp(8rem,18vw,22rem);
+  font-weight:600;letter-spacing:-0.04em;
+  color:transparent;-webkit-text-stroke:1px var(--border);
+  pointer-events:none;user-select:none;line-height:1;
+  opacity:0.6;
+}
+
+/* ─── SETUP ─── */
+#setup{background:var(--surface)}
+.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+@media(max-width:768px){.setup-grid{grid-template-columns:1fr;gap:2rem}}
+.setup-group{margin-bottom:2.5rem}
+.setup-group-label{
+  font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--text3);margin-bottom:1rem;
+}
+.option-row{display:flex;gap:0.5rem;flex-wrap:wrap}
+.option-btn{
+  padding:0.5rem 1.1rem;border-radius:2px;
+  border:1px solid var(--border2);background:transparent;
+  color:var(--text2);font-size:0.8rem;font-weight:500;
+  cursor:pointer;transition:all var(--transition);
+  font-family:'DM Sans',sans-serif;
+}
+.option-btn:hover{border-color:var(--text2);color:var(--text)}
+.option-btn.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+.setup-summary{
+  padding:2rem;border:1px solid var(--border);border-radius:4px;
+  background:var(--surface2);position:sticky;top:calc(var(--nav-h) + 2rem);
+}
+.summary-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0.75rem 0;border-bottom:1px solid var(--border);
+  font-size:0.85rem;
+}
+.summary-row:last-of-type{border-bottom:none}
+.summary-key{color:var(--text3);font-size:0.72rem;letter-spacing:0.05em}
+.summary-val{color:var(--text);font-weight:500;text-transform:capitalize}
+.generate-btn{margin-top:1.5rem;width:100%;justify-content:center}
+
+/* ─── PLANNER ─── */
+#planner{border-top:1px solid var(--border)}
+.week-tabs{display:flex;gap:0;overflow-x:auto;border-bottom:1px solid var(--border);margin-bottom:3rem;scrollbar-width:none}
+.week-tabs::-webkit-scrollbar{display:none}
+.day-tab{
+  flex-shrink:0;padding:1rem 1.5rem;cursor:pointer;border:none;
+  background:transparent;font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:500;
+  color:var(--text3);border-bottom:2px solid transparent;transition:all var(--transition);
+  display:flex;flex-direction:column;align-items:center;gap:0.25rem;
+}
+.day-tab:hover{color:var(--text)}
+.day-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.day-tab.rest-day{color:var(--text3)}
+.day-tab .tab-day{font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase}
+.day-tab .tab-type{font-size:0.78rem;font-weight:600}
+.day-tab .tab-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);display:none}
+.day-tab.has-exercises .tab-dot{display:block}
+.day-content{display:none}
+.day-content.active{display:block}
+.day-header{margin-bottom:2rem;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem}
+.day-title-block .day-name{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300}
+.day-title-block .day-type{font-size:0.7rem;color:var(--accent);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-top:0.2rem}
+.rest-card{
+  padding:3rem;text-align:center;border:1px dashed var(--border2);border-radius:4px;
+}
+.rest-card .rest-icon{font-size:2.5rem;margin-bottom:1rem}
+.rest-card h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;color:var(--text2)}
+.rest-card p{font-size:0.85rem;color:var(--text3);margin-top:0.5rem}
+.exercises-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;background:var(--border)}
+.exercise-card{
+  background:var(--surface);padding:1.5rem;transition:all var(--transition);
+}
+.exercise-card:hover{background:var(--surface2)}
+.ex-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.75rem}
+.ex-name{font-size:0.95rem;font-weight:600;color:var(--text);line-height:1.3}
+.ex-diff{
+  font-size:0.6rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  padding:0.2rem 0.5rem;border-radius:2px;flex-shrink:0;margin-left:0.5rem;
+}
+.diff-beginner{background:rgba(60,180,120,0.12);color:#3CB478}
+.diff-intermediate{background:rgba(196,84,26,0.12);color:var(--accent)}
+.diff-advanced{background:rgba(180,60,60,0.12);color:#B43C3C}
+.ex-muscle{font-size:0.7rem;color:var(--text3);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.75rem}
+.ex-stats{display:flex;gap:1.5rem;margin-bottom:0.75rem}
+.ex-stat{font-size:0.78rem;color:var(--text2)}
+.ex-stat strong{color:var(--text);font-size:0.85rem;display:block}
+.ex-tip{font-size:0.75rem;color:var(--text3);border-top:1px solid var(--border);padding-top:0.75rem;font-style:italic;line-height:1.5}
+.no-plan{text-align:center;padding:4rem 2rem}
+.no-plan p{color:var(--text2);margin-bottom:1.5rem}
+.regen-btn-wrap{display:flex;gap:0.75rem;flex-wrap:wrap}
+
+/* ─── LIBRARY ─── */
+#library{background:var(--surface);border-top:1px solid var(--border)}
+.library-controls{
+  display:grid;grid-template-columns:1fr auto auto auto;
+  gap:0.75rem;margin-bottom:3rem;align-items:center;
+}
+@media(max-width:700px){.library-controls{grid-template-columns:1fr 1fr;}}
+.search-wrap{position:relative}
+.search-input{
+  width:100%;padding:0.65rem 1rem 0.65rem 2.5rem;
+  border:1px solid var(--border2);border-radius:3px;
+  background:var(--surface2);color:var(--text);
+  font-size:0.85rem;font-family:'DM Sans',sans-serif;
+  outline:none;transition:border-color var(--transition);
+}
+.search-input:focus{border-color:var(--accent)}
+.search-icon{position:absolute;left:0.75rem;top:50%;transform:translateY(-50%);color:var(--text3);font-size:0.8rem;pointer-events:none}
+.filter-select{
+  padding:0.65rem 1rem;border:1px solid var(--border2);border-radius:3px;
+  background:var(--surface2);color:var(--text);font-size:0.8rem;
+  font-family:'DM Sans',sans-serif;outline:none;cursor:pointer;
+  transition:border-color var(--transition);
+}
+.filter-select:focus{border-color:var(--accent)}
+.library-count{font-size:0.78rem;color:var(--text3);margin-bottom:1.5rem}
+.library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:var(--border)}
+.lib-card{
+  background:var(--surface);padding:1.25rem;
+  transition:background var(--transition);cursor:default;
+}
+.lib-card:hover{background:var(--surface2)}
+.lib-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.5rem}
+.lib-name{font-size:0.9rem;font-weight:600;color:var(--text);flex:1}
+.lib-muscle{font-size:0.65rem;color:var(--text3);font-weight:600;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:0.6rem}
+.lib-meta{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:0.6rem}
+.lib-meta-item{font-size:0.75rem;color:var(--text2)}
+.lib-tip{font-size:0.72rem;color:var(--text3);font-style:italic;line-height:1.45}
+.lib-equip-tag{
+  font-size:0.6rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+  padding:0.15rem 0.45rem;border-radius:2px;background:var(--surface2);
+  color:var(--text3);border:1px solid var(--border);
+}
+.no-results{text-align:center;padding:3rem;color:var(--text3);grid-column:1/-1}
+
+/* ─── TRACKER ─── */
+#tracker{border-top:1px solid var(--border)}
+.tracker-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2.5rem;flex-wrap:wrap;gap:1.5rem}
+.today-date{font-size:0.78rem;color:var(--text3);margin-top:0.4rem}
+.tracker-progress-bar{
+  height:3px;background:var(--border);border-radius:99px;margin-bottom:2.5rem;overflow:hidden;
+}
+.tracker-progress-fill{height:100%;background:var(--accent);border-radius:99px;transition:width 0.4s ease}
+.tracker-summary{font-size:0.85rem;color:var(--text2);margin-bottom:2rem}
+.tracker-summary strong{color:var(--text)}
+.checklist{display:flex;flex-direction:column;gap:1px;background:var(--border)}
+.check-item{
+  background:var(--surface);padding:1.25rem 1.5rem;
+  display:flex;align-items:flex-start;gap:1rem;
+  transition:background var(--transition);cursor:pointer;
+  user-select:none;
+}
+.check-item:hover{background:var(--surface2)}
+.check-item.done{background:var(--surface2)}
+.check-item.done .check-name{text-decoration:line-through;color:var(--text3)}
+.check-box{
+  width:22px;height:22px;border-radius:50%;flex-shrink:0;
+  border:2px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  transition:all var(--transition);margin-top:2px;
+}
+.check-item.done .check-box{background:var(--accent);border-color:var(--accent);color:#fff}
+.check-box svg{width:10px;height:10px;display:none}
+.check-item.done .check-box svg{display:block}
+.check-body{flex:1}
+.check-name{font-size:0.92rem;font-weight:600;color:var(--text);transition:all var(--transition)}
+.check-meta{font-size:0.75rem;color:var(--text3);margin-top:0.2rem}
+.check-tip{font-size:0.72rem;color:var(--text3);font-style:italic;margin-top:0.3rem;line-height:1.4}
+.tracker-cals{
+  display:flex;gap:2rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border);flex-wrap:wrap;
+}
+.tracker-cal-stat .n{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300}
+.tracker-cal-stat .l{font-size:0.7rem;color:var(--text3);letter-spacing:0.05em;margin-top:0.2rem}
+.rest-tracker{
+  padding:3rem;text-align:center;border:1px dashed var(--border2);border-radius:4px;
+}
+
+/* ─── PROGRESS ─── */
+#progress{background:var(--surface);border-top:1px solid var(--border)}
+.progress-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:5rem;align-items:center}
+@media(max-width:768px){.progress-layout{grid-template-columns:1fr;gap:3rem}}
+.ring-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem}
+.ring-svg-wrap{position:relative;width:220px;height:220px}
+.ring-svg-wrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-center{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  text-align:center;
+}
+.ring-pct{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;line-height:1}
+.ring-lbl{font-size:0.68rem;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;margin-top:0.25rem}
+.progress-stats{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border)}
+.p-stat{background:var(--surface2);padding:1.5rem}
+.p-stat-num{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;line-height:1}
+.p-stat-num.accent{color:var(--accent)}
+.p-stat-lbl{font-size:0.7rem;color:var(--text3);letter-spacing:0.06em;text-transform:uppercase;margin-top:0.4rem}
+.p-stat-sub{font-size:0.78rem;color:var(--text2);margin-top:0.3rem}
+
+/* ─── RECOMMENDATIONS ─── */
+#recommendations{border-top:1px solid var(--border)}
+.rec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem}
+.rec-card{
+  padding:1.75rem;border:1px solid var(--border);border-radius:4px;
+  background:var(--surface);transition:all var(--transition);
+}
+.rec-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.rec-icon{font-size:1.5rem;margin-bottom:1rem}
+.rec-title{font-size:0.95rem;font-weight:600;color:var(--text);margin-bottom:0.5rem}
+.rec-body{font-size:0.82rem;color:var(--text2);line-height:1.6}
+.rec-tag{
+  display:inline-block;margin-top:0.75rem;
+  font-size:0.62rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--accent);padding:0.2rem 0.5rem;background:var(--accent-light);border-radius:2px;
+}
+
+/* ─── HISTORY ─── */
+#history{background:var(--surface);border-top:1px solid var(--border)}
+.history-week{margin-bottom:3rem}
+.history-week-label{font-size:0.7rem;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1rem}
+.history-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.h-day{
+  aspect-ratio:1;border-radius:3px;background:var(--surface2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:0.2rem;transition:all var(--transition);cursor:default;
+}
+.h-day.completed{background:var(--accent)}
+.h-day.rest{background:var(--border)}
+.h-day.today{outline:2px solid var(--accent);outline-offset:2px}
+.h-day-label{font-size:0.58rem;font-weight:600;letter-spacing:0.06em;color:var(--text3);text-transform:uppercase}
+.h-day.completed .h-day-label{color:rgba(255,255,255,0.7)}
+.h-day.rest .h-day-label{color:var(--text3)}
+.h-day-num{font-size:0.7rem;font-weight:600;color:var(--text2)}
+.h-day.completed .h-day-num{color:#fff}
+.history-legend{display:flex;gap:1.5rem;margin-top:1.5rem;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:0.5rem;font-size:0.75rem;color:var(--text3)}
+.legend-dot{width:10px;height:10px;border-radius:2px}
+.legend-dot.c{background:var(--accent)}
+.legend-dot.r{background:var(--border)}
+.legend-dot.e{background:var(--surface2)}
+.history-totals{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:1px;background:var(--border);margin-top:2.5rem;
+}
+.h-total{background:var(--surface);padding:1.25rem}
+.h-total-n{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300}
+.h-total-l{font-size:0.68rem;color:var(--text3);letter-spacing:0.06em;text-transform:uppercase;margin-top:0.3rem}
+
+/* ─── RECOVERY ─── */
+#recovery{border-top:1px solid var(--border)}
+.recovery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.5rem}
+.rec-well-card{
+  padding:2rem;border:1px solid var(--border);border-radius:4px;
+  background:var(--surface);transition:all var(--transition);
+}
+.rec-well-card:hover{background:var(--surface2);border-color:var(--border2)}
+.well-icon-wrap{
+  width:44px;height:44px;border-radius:3px;
+  background:var(--accent-light);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;margin-bottom:1.25rem;
+}
+.well-title{font-size:0.95rem;font-weight:600;color:var(--text);margin-bottom:0.5rem}
+.well-body{font-size:0.82rem;color:var(--text2);line-height:1.6;margin-bottom:1rem}
+.well-tip{font-size:0.75rem;color:var(--accent);font-weight:500}
+.mobility-list{list-style:none;margin-top:0.75rem;display:flex;flex-direction:column;gap:0.4rem}
+.mobility-list li{
+  font-size:0.78rem;color:var(--text2);padding:0.3rem 0;
+  border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.5rem;
+}
+.mobility-list li:last-child{border-bottom:none}
+.mobility-list li::before{content:"—";color:var(--accent);flex-shrink:0}
+
+/* ─── FOOTER ─── */
+footer{
+  padding:3rem clamp(1.5rem,4vw,3rem);
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--text2)}
+.footer-copy{font-size:0.72rem;color:var(--text3)}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp 0.5s ease forwards}
+.fade-up-delay{animation:fadeUp 0.5s 0.15s ease both}
+.fade-up-delay2{animation:fadeUp 0.5s 0.3s ease both}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ─── UTILITY ─── */
+.hidden{display:none!important}
+.accent-text{color:var(--accent)}
+
+/* ─── MODAL ─── */
+.modal-overlay{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;padding:1.5rem;
+}
+.modal-overlay.hidden{display:none!important}
+.modal{
+  background:var(--surface);border:1px solid var(--border);border-radius:6px;
+  padding:2rem;max-width:400px;width:100%;
+}
+.modal-title{font-size:1rem;font-weight:600;margin-bottom:0.5rem}
+.modal-body{font-size:0.85rem;color:var(--text2);margin-bottom:1.5rem;line-height:1.6}
+.modal-actions{display:flex;gap:0.75rem;justify-content:flex-end}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" onclick="scrollToSection('hero')">Fit<span>Forge</span></a>
+  <div class="nav-links" id="navLinks">
+    <button class="nav-link" onclick="scrollToSection('setup')">Setup</button>
+    <button class="nav-link" onclick="scrollToSection('planner')">Planner</button>
+    <button class="nav-link" onclick="scrollToSection('library')">Library</button>
+    <button class="nav-link" onclick="scrollToSection('tracker')">Today</button>
+    <button class="nav-link" onclick="scrollToSection('progress')">Progress</button>
+    <button class="nav-link" onclick="scrollToSection('recovery')">Recovery</button>
+  </div>
+  <div class="nav-right">
+    <div id="navStatus" class="setup-status" onclick="scrollToSection('setup')">Configure</div>
+    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">☀</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-tag fade-up"><span class="hero-dot"></span>Premium Workout Intelligence</div>
+    <h1 class="display hero-title fade-up-delay">Build the<br><em>body</em> you design.</h1>
+    <p class="hero-sub fade-up-delay2">FitForge turns your goals into a structured weekly training system — personalized to your equipment, experience, and pace.</p>
+    <div class="hero-actions fade-up-delay2">
+      <button class="btn btn-primary" onclick="scrollToSection('setup')">Start Building →</button>
+      <button class="btn btn-outline" onclick="scrollToSection('planner')">View Plan</button>
+    </div>
+    <div class="hero-stats fade-up-delay2" id="heroStats">
+      <div class="hero-stat"><div class="num" id="statExercises">63</div><div class="lbl">Exercises</div></div>
+      <div class="hero-stat"><div class="num" id="statStreak">0</div><div class="lbl">Day Streak</div></div>
+      <div class="hero-stat"><div class="num" id="statDone">0</div><div class="lbl">Completed</div></div>
+    </div>
+  </div>
+  <div class="hero-bg-text">FF</div>
+</section>
+
+<!-- SETUP -->
+<section id="setup" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">01 — Configure</span>
+      <h2 class="display">Your Training<br>Profile</h2>
+      <div class="section-divider"></div>
+      <p class="body-sm" style="max-width:480px">Select your goal, equipment, schedule, and experience level. FitForge will build a complete week around your choices.</p>
+    </div>
+    <div class="setup-grid">
+      <div>
+        <div class="setup-group">
+          <div class="setup-group-label">Primary Goal</div>
+          <div class="option-row" id="goalOptions">
+            <button class="option-btn" data-type="goal" data-value="muscle_gain">Muscle Gain</button>
+            <button class="option-btn" data-type="goal" data-value="fat_loss">Fat Loss</button>
+            <button class="option-btn" data-type="goal" data-value="endurance">Endurance</button>
+            <button class="option-btn" data-type="goal" data-value="general">General Fitness</button>
+          </div>
+        </div>
+        <div class="setup-group">
+          <div class="setup-group-label">Available Equipment</div>
+          <div class="option-row" id="equipOptions">
+            <button class="option-btn" data-type="equipment" data-value="bodyweight">No Equipment</button>
+            <button class="option-btn" data-type="equipment" data-value="dumbbells">Dumbbells</button>
+            <button class="option-btn" data-type="equipment" data-value="gym">Full Gym</button>
+          </div>
+        </div>
+        <div class="setup-group">
+          <div class="setup-group-label">Training Frequency (days/week)</div>
+          <div class="option-row" id="freqOptions">
+            <button class="option-btn" data-type="frequency" data-value="3">3 Days</button>
+            <button class="option-btn" data-type="frequency" data-value="4">4 Days</button>
+            <button class="option-btn" data-type="frequency" data-value="5">5 Days</button>
+            <button class="option-btn" data-type="frequency" data-value="6">6 Days</button>
+          </div>
+        </div>
+        <div class="setup-group">
+          <div class="setup-group-label">Experience Level</div>
+          <div class="option-row" id="diffOptions">
+            <button class="option-btn" data-type="difficulty" data-value="beginner">Beginner</button>
+            <button class="option-btn" data-type="difficulty" data-value="intermediate">Intermediate</button>
+            <button class="option-btn" data-type="difficulty" data-value="advanced">Advanced</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="setup-summary">
+          <div class="label" style="margin-bottom:1.25rem">Plan Summary</div>
+          <div class="summary-row"><span class="summary-key">Goal</span><span class="summary-val" id="sumGoal">—</span></div>
+          <div class="summary-row"><span class="summary-key">Equipment</span><span class="summary-val" id="sumEquip">—</span></div>
+          <div class="summary-row"><span class="summary-key">Frequency</span><span class="summary-val" id="sumFreq">—</span></div>
+          <div class="summary-row"><span class="summary-key">Level</span><span class="summary-val" id="sumDiff">—</span></div>
+          <div class="summary-row"><span class="summary-key">Split</span><span class="summary-val" id="sumSplit">—</span></div>
+          <button class="btn btn-primary generate-btn" onclick="generatePlan()" id="generateBtn">Generate My Plan →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANNER -->
+<section id="planner" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">02 — Plan</span>
+      <h2 class="display">Weekly<br>Training Plan</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div id="plannerContent">
+      <div class="no-plan">
+        <p>Complete setup to generate your personalized weekly plan.</p>
+        <button class="btn btn-primary" onclick="scrollToSection('setup')">Go to Setup →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIBRARY -->
+<section id="library" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">03 — Library</span>
+      <h2 class="display">Exercise<br>Library</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="library-controls">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="text" class="search-input" id="searchInput" placeholder="Search exercises..." oninput="filterLibrary()">
+      </div>
+      <select class="filter-select" id="filterMuscle" onchange="filterLibrary()">
+        <option value="">All Muscles</option>
+        <option value="chest">Chest</option>
+        <option value="back">Back</option>
+        <option value="shoulders">Shoulders</option>
+        <option value="biceps">Biceps</option>
+        <option value="triceps">Triceps</option>
+        <option value="legs">Legs</option>
+        <option value="hamstrings">Hamstrings</option>
+        <option value="glutes">Glutes</option>
+        <option value="quads">Quads</option>
+        <option value="core">Core</option>
+        <option value="cardio">Cardio</option>
+        <option value="hips">Hips</option>
+        <option value="full body">Full Body</option>
+      </select>
+      <select class="filter-select" id="filterEquip" onchange="filterLibrary()">
+        <option value="">All Equipment</option>
+        <option value="bodyweight">Bodyweight</option>
+        <option value="dumbbells">Dumbbells</option>
+        <option value="gym">Gym</option>
+      </select>
+      <select class="filter-select" id="filterDiff" onchange="filterLibrary()">
+        <option value="">All Levels</option>
+        <option value="beginner">Beginner</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="advanced">Advanced</option>
+      </select>
+    </div>
+    <div class="library-count" id="libCount">Showing all 63 exercises</div>
+    <div class="library-grid" id="libraryGrid"></div>
+  </div>
+</section>
+
+<!-- TRACKER -->
+<section id="tracker" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">04 — Today</span>
+      <h2 class="display">Daily<br>Tracker</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div id="trackerContent"></div>
+  </div>
+</section>
+
+<!-- PROGRESS -->
+<section id="progress" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">05 — Progress</span>
+      <h2 class="display">Weekly<br>Performance</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="progress-layout">
+      <div class="ring-wrap">
+        <div class="ring-svg-wrap">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="82" fill="none" stroke="var(--border)" stroke-width="10"/>
+            <circle id="ringFill" cx="100" cy="100" r="82" fill="none" stroke="var(--accent)" stroke-width="10"
+              stroke-linecap="round" stroke-dasharray="515.22" stroke-dashoffset="515.22"/>
+          </svg>
+          <div class="ring-center">
+            <div class="ring-pct" id="ringPct">0%</div>
+            <div class="ring-lbl">Complete</div>
+          </div>
+        </div>
+        <div class="label" id="ringSubLabel">0 of 0 workouts done</div>
+      </div>
+      <div>
+        <div class="progress-stats">
+          <div class="p-stat">
+            <div class="p-stat-num" id="statCompleted">0</div>
+            <div class="p-stat-lbl">Workouts Done</div>
+            <div class="p-stat-sub">This week</div>
+          </div>
+          <div class="p-stat">
+            <div class="p-stat-num accent" id="statStreakBig">0</div>
+            <div class="p-stat-lbl">Day Streak</div>
+            <div class="p-stat-sub">Consecutive days</div>
+          </div>
+          <div class="p-stat">
+            <div class="p-stat-num" id="statGoalDays">0</div>
+            <div class="p-stat-lbl">Weekly Goal</div>
+            <div class="p-stat-sub">Target workouts</div>
+          </div>
+          <div class="p-stat">
+            <div class="p-stat-num" id="statCalTotal">0</div>
+            <div class="p-stat-lbl">Calories Est.</div>
+            <div class="p-stat-sub">This week</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECOMMENDATIONS -->
+<section id="recommendations" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">06 — Intelligence</span>
+      <h2 class="display">Smart<br>Recommendations</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="rec-grid" id="recGrid"></div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">07 — History</span>
+      <h2 class="display">Activity<br>History</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div id="historyContent"></div>
+  </div>
+</section>
+
+<!-- RECOVERY -->
+<section id="recovery" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">08 — Recovery</span>
+      <h2 class="display">Wellness &amp;<br>Recovery</h2>
+      <div class="section-divider"></div>
+      <p class="body-sm" style="max-width:480px">Recovery is where growth happens. Prioritize hydration, mobility, and sleep alongside your training.</p>
+    </div>
+    <div class="recovery-grid" id="recoveryGrid"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">FitForge</div>
+  <div class="footer-copy">© 2025 FitForge — Premium Workout Intelligence</div>
+</footer>
+
+<!-- CONFIRM MODAL -->
+<div class="modal-overlay hidden" id="confirmModal">
+  <div class="modal">
+    <div class="modal-title">Regenerate Plan?</div>
+    <div class="modal-body">This will replace your current workout plan and reset today's tracker progress. Your history and streak will be preserved.</div>
+    <div class="modal-actions">
+      <button class="btn btn-outline btn-sm" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary btn-sm" onclick="confirmRegen()">Regenerate</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+// =========================================================
+// EXERCISE DATABASE
+// =========================================================
+const EXERCISES = [
+  // BODYWEIGHT
+  {id:1,name:"Push-Up",muscleGroup:"chest",equipment:"bodyweight",difficulty:"beginner",sets:3,reps:"12-15",rest:60,calories:8,tip:"Keep core tight; lower until chest nearly touches floor."},
+  {id:2,name:"Pike Push-Up",muscleGroup:"shoulders",equipment:"bodyweight",difficulty:"intermediate",sets:3,reps:"10-12",rest:60,calories:7,tip:"Form an inverted V; press through shoulders, not triceps."},
+  {id:3,name:"Diamond Push-Up",muscleGroup:"triceps",equipment:"bodyweight",difficulty:"intermediate",sets:3,reps:"10-12",rest:60,calories:8,tip:"Hands form a diamond; elbows stay close to body throughout."},
+  {id:4,name:"Bodyweight Squat",muscleGroup:"legs",equipment:"bodyweight",difficulty:"beginner",sets:3,reps:"15-20",rest:60,calories:10,tip:"Weight in heels; chest tall, knees tracking over toes."},
+  {id:5,name:"Bulgarian Split Squat",muscleGroup:"legs",equipment:"bodyweight",difficulty:"intermediate",sets:3,reps:"10-12",rest:90,calories:12,tip:"Rear foot elevated; drop straight down, not forward."},
+  {id:6,name:"Pull-Up",muscleGroup:"back",equipment:"bodyweight",difficulty:"intermediate",sets:3,reps:"6-10",rest:90,calories:10,tip:"Full dead hang to chin over bar; engage lats from the start."},
+  {id:7,name:"Chin-Up",muscleGroup:"back",equipment:"bodyweight",difficulty:"intermediate",sets:3,reps:"6-10",rest:90,calories:10,tip:"Supinated grip; focus on pulling elbows to hips."},
+  {id:8,name:"Inverted Row",muscleGroup:"back",equipment:"bodyweight",difficulty:"beginner",sets:3,reps:"10-15",rest:60,calories:8,tip:"Body straight as a plank; pull chest to bar."},
+  {id:9,name:"Plank",muscleGroup:"core",equipment:"bodyweight",difficulty:"beginner",sets:3,reps:"30-60s",rest:45,calories:5,tip:"Neutral spine; don't let hips sag or pike up."},
+  {id:10,name:"Side Plank",muscleGroup:"core",equipment:"bodyweight",difficulty:"beginner",sets:3,reps:"30-45s",rest:45,calories:4,tip:"Stack feet or stagger for balance; hips stay lifted."},
+  {id:11,name:"Hollow Body Hold",muscleGroup:"core",equipment:"bodyweight",difficulty:"intermediate",sets:3,reps:"20-30s",rest:45,calories:5,tip:"Lower back pressed flat; arms and legs extended low."},
+  {id:12,name:"Mountain Climber",muscleGroup:"core",equipment:"bodyweight",difficulty:"beginner",sets:3,reps:"20-30",rest:45,calories:9,tip:"Hips level; drive knees to chest with control."},
+  {id:13,name:"Burpee",muscleGroup:"full body",equipment:"bodyweight",difficulty:"intermediate",sets:3,reps:"10-15",rest:60,calories:14,tip:"Controlled descent; explosive jump at top for full power."},
+  {id:14,name:"Jump Squat",muscleGroup:"legs",equipment:"bodyweight",difficulty:"intermediate",sets:3,reps:"10-12",rest:60,calories:13,tip:"Land soft with bent knees; absorb impact through hips."},
+  {id:15,name:"Glute Bridge",muscleGroup:"glutes",equipment:"bodyweight",difficulty:"beginner",sets:3,reps:"15-20",rest:45,calories:6,tip:"Drive hips through heels; squeeze hard at the top."},
+  {id:16,name:"Single-Leg Glute Bridge",muscleGroup:"glutes",equipment:"bodyweight",difficulty:"intermediate",sets:3,reps:"12-15",rest:60,calories:7,tip:"Non-working leg extended; keep hips level throughout."},
+  {id:17,name:"Tricep Dip",muscleGroup:"triceps",equipment:"bodyweight",difficulty:"beginner",sets:3,reps:"10-15",rest:60,calories:8,tip:"Use a chair; keep elbows pointing back, not out."},
+  {id:18,name:"Jumping Jack",muscleGroup:"cardio",equipment:"bodyweight",difficulty:"beginner",sets:3,reps:"30s",rest:30,calories:12,tip:"Full range of motion; arms fully overhead each rep."},
+  {id:19,name:"Bear Crawl",muscleGroup:"core",equipment:"bodyweight",difficulty:"beginner",sets:3,reps:"30s",rest:45,calories:9,tip:"Knees just above floor; move opposite arm and leg together."},
+  {id:20,name:"Superman Hold",muscleGroup:"back",equipment:"bodyweight",difficulty:"beginner",sets:3,reps:"12-15",rest:45,calories:4,tip:"Lift arms and legs simultaneously; hold 2s at top."},
+  // DUMBBELL
+  {id:21,name:"Dumbbell Bench Press",muscleGroup:"chest",equipment:"dumbbells",difficulty:"beginner",sets:3,reps:"10-12",rest:90,calories:9,tip:"Elbows at 45°; touch DBs at bottom, press to lockout."},
+  {id:22,name:"Dumbbell Incline Press",muscleGroup:"chest",equipment:"dumbbells",difficulty:"intermediate",sets:3,reps:"10-12",rest:90,calories:9,tip:"30–45° incline; focus on upper chest contraction at top."},
+  {id:23,name:"Dumbbell Fly",muscleGroup:"chest",equipment:"dumbbells",difficulty:"intermediate",sets:3,reps:"12-15",rest:75,calories:7,tip:"Slight bend in elbows; stretch at bottom, squeeze at top."},
+  {id:24,name:"Dumbbell Row",muscleGroup:"back",equipment:"dumbbells",difficulty:"beginner",sets:3,reps:"10-12",rest:75,calories:8,tip:"Brace on bench; row to hip, not shoulder. Full stretch at bottom."},
+  {id:25,name:"Dumbbell Romanian Deadlift",muscleGroup:"hamstrings",equipment:"dumbbells",difficulty:"intermediate",sets:3,reps:"10-12",rest:90,calories:10,tip:"Hinge at hips; DBs stay close to legs, feel hamstring stretch."},
+  {id:26,name:"Dumbbell Goblet Squat",muscleGroup:"legs",equipment:"dumbbells",difficulty:"beginner",sets:3,reps:"12-15",rest:75,calories:11,tip:"Hold DB at chest; squat deep, elbows inside knees at bottom."},
+  {id:27,name:"Dumbbell Lunge",muscleGroup:"legs",equipment:"dumbbells",difficulty:"beginner",sets:3,reps:"10-12",rest:75,calories:10,tip:"Step forward; back knee hovers above floor. Torso upright."},
+  {id:28,name:"Dumbbell Shoulder Press",muscleGroup:"shoulders",equipment:"dumbbells",difficulty:"beginner",sets:3,reps:"10-12",rest:75,calories:8,tip:"Press from ear height; don't lock out fully to keep tension."},
+  {id:29,name:"Dumbbell Lateral Raise",muscleGroup:"shoulders",equipment:"dumbbells",difficulty:"beginner",sets:3,reps:"12-15",rest:60,calories:6,tip:"Slight lean forward; raise to shoulder height, pinky slightly high."},
+  {id:30,name:"Dumbbell Bicep Curl",muscleGroup:"biceps",equipment:"dumbbells",difficulty:"beginner",sets:3,reps:"12-15",rest:60,calories:6,tip:"Elbows fixed at sides; full ROM from extension to peak contraction."},
+  {id:31,name:"Dumbbell Hammer Curl",muscleGroup:"biceps",equipment:"dumbbells",difficulty:"beginner",sets:3,reps:"12-15",rest:60,calories:6,tip:"Neutral grip; targets brachialis for arm thickness."},
+  {id:32,name:"Dumbbell Tricep Kickback",muscleGroup:"triceps",equipment:"dumbbells",difficulty:"beginner",sets:3,reps:"12-15",rest:60,calories:6,tip:"Upper arm parallel to floor; extend fully, squeeze at lockout."},
+  {id:33,name:"Dumbbell Overhead Tricep Ext",muscleGroup:"triceps",equipment:"dumbbells",difficulty:"intermediate",sets:3,reps:"10-12",rest:75,calories:7,tip:"Elbows close to head; lower behind for long head stretch."},
+  {id:34,name:"Dumbbell Bent-Over Row",muscleGroup:"back",equipment:"dumbbells",difficulty:"intermediate",sets:3,reps:"10-12",rest:90,calories:10,tip:"Hinge 45°; row both DBs simultaneously to lower ribs."},
+  {id:35,name:"Dumbbell Step-Up",muscleGroup:"legs",equipment:"dumbbells",difficulty:"intermediate",sets:3,reps:"10-12",rest:75,calories:11,tip:"Drive through front heel; don't push off back foot."},
+  {id:36,name:"Dumbbell Arnold Press",muscleGroup:"shoulders",equipment:"dumbbells",difficulty:"intermediate",sets:3,reps:"10-12",rest:75,calories:8,tip:"Rotate palms outward as you press; full shoulder activation."},
+  {id:37,name:"Dumbbell Chest Supported Row",muscleGroup:"back",equipment:"dumbbells",difficulty:"beginner",sets:3,reps:"12-15",rest:75,calories:8,tip:"Chest on incline bench; pull elbows back and squeeze scapula."},
+  // GYM
+  {id:38,name:"Barbell Back Squat",muscleGroup:"legs",equipment:"gym",difficulty:"intermediate",sets:4,reps:"6-8",rest:180,calories:16,tip:"Bar on traps; brace core, break at hips and knees together."},
+  {id:39,name:"Barbell Deadlift",muscleGroup:"back",equipment:"gym",difficulty:"intermediate",sets:4,reps:"5-6",rest:180,calories:18,tip:"Bar over mid-foot; lats engaged, drive floor away."},
+  {id:40,name:"Barbell Bench Press",muscleGroup:"chest",equipment:"gym",difficulty:"intermediate",sets:4,reps:"6-8",rest:150,calories:12,tip:"Arch naturally; bar to lower chest, elbows at 75°."},
+  {id:41,name:"Barbell Overhead Press",muscleGroup:"shoulders",equipment:"gym",difficulty:"intermediate",sets:4,reps:"6-8",rest:150,calories:11,tip:"Grip outside shoulders; press overhead, lean under the bar."},
+  {id:42,name:"Barbell Row",muscleGroup:"back",equipment:"gym",difficulty:"intermediate",sets:4,reps:"6-8",rest:150,calories:13,tip:"Hinge at 45°; bar to belly button, lead with elbows."},
+  {id:43,name:"Romanian Deadlift",muscleGroup:"hamstrings",equipment:"gym",difficulty:"intermediate",sets:3,reps:"8-10",rest:120,calories:13,tip:"Soft knee bend; push hips back for deep hamstring stretch."},
+  {id:44,name:"Leg Press",muscleGroup:"legs",equipment:"gym",difficulty:"beginner",sets:3,reps:"10-12",rest:120,calories:13,tip:"Feet shoulder-width; don't lock knees at top."},
+  {id:45,name:"Lat Pulldown",muscleGroup:"back",equipment:"gym",difficulty:"beginner",sets:3,reps:"10-12",rest:90,calories:9,tip:"Lean slightly back; pull to upper chest, stretch fully at top."},
+  {id:46,name:"Cable Row",muscleGroup:"back",equipment:"gym",difficulty:"beginner",sets:3,reps:"10-12",rest:90,calories:9,tip:"Torso still; elbows drive back, squeeze shoulder blades."},
+  {id:47,name:"Leg Curl",muscleGroup:"hamstrings",equipment:"gym",difficulty:"beginner",sets:3,reps:"10-12",rest:75,calories:7,tip:"Curl fully; hold briefly at top, slow on the way down."},
+  {id:48,name:"Leg Extension",muscleGroup:"quads",equipment:"gym",difficulty:"beginner",sets:3,reps:"12-15",rest:75,calories:7,tip:"Extend fully; brief pause at top, control the eccentric."},
+  {id:49,name:"Cable Fly",muscleGroup:"chest",equipment:"gym",difficulty:"intermediate",sets:3,reps:"12-15",rest:75,calories:8,tip:"Slight forward lean; bring hands together at sternum height."},
+  {id:50,name:"Face Pull",muscleGroup:"shoulders",equipment:"gym",difficulty:"beginner",sets:3,reps:"15-20",rest:60,calories:6,tip:"Rope to forehead; externally rotate hard at the end."},
+  {id:51,name:"Cable Crunch",muscleGroup:"core",equipment:"gym",difficulty:"beginner",sets:3,reps:"15-20",rest:60,calories:7,tip:"Round spine as you crunch; resist comes from abs not hip flexors."},
+  {id:52,name:"Treadmill Sprints",muscleGroup:"cardio",equipment:"gym",difficulty:"intermediate",sets:5,reps:"30s on/30s",rest:30,calories:25,tip:"Sprint at 85%+ max; recover at easy walk pace between sets."},
+  {id:53,name:"Rowing Machine",muscleGroup:"cardio",equipment:"gym",difficulty:"beginner",sets:1,reps:"10-20 min",rest:0,calories:120,tip:"Legs drive first, lean back, then pull arms. Reverse on recovery."},
+  {id:54,name:"Battle Ropes",muscleGroup:"cardio",equipment:"gym",difficulty:"intermediate",sets:4,reps:"30s",rest:30,calories:20,tip:"Alternate waves from shoulders; maintain athletic stance."},
+  {id:55,name:"Incline Barbell Press",muscleGroup:"chest",equipment:"gym",difficulty:"advanced",sets:4,reps:"6-8",rest:150,calories:12,tip:"30° incline; targets upper chest, keep scapula retracted."},
+  // CORE
+  {id:56,name:"Dead Bug",muscleGroup:"core",equipment:"bodyweight",difficulty:"beginner",sets:3,reps:"10-12",rest:45,calories:5,tip:"Lower back pressed flat; extend opposite arm and leg slowly."},
+  {id:57,name:"Ab Wheel Rollout",muscleGroup:"core",equipment:"bodyweight",difficulty:"advanced",sets:3,reps:"8-10",rest:60,calories:7,tip:"Brace hard; roll until back is near flat, pull back with abs."},
+  {id:58,name:"Hanging Leg Raise",muscleGroup:"core",equipment:"bodyweight",difficulty:"intermediate",sets:3,reps:"10-12",rest:60,calories:8,tip:"No swinging; tilt pelvis to fully contract lower abs."},
+  {id:59,name:"Russian Twist",muscleGroup:"core",equipment:"bodyweight",difficulty:"beginner",sets:3,reps:"20-24",rest:45,calories:7,tip:"Heels off floor for challenge; rotate from torso, not arms."},
+  // CARDIO/BW
+  {id:60,name:"High Knees",muscleGroup:"cardio",equipment:"bodyweight",difficulty:"beginner",sets:3,reps:"30s",rest:30,calories:16,tip:"Drive knees to hip height; pump arms for full momentum."},
+  {id:61,name:"Box Jump",muscleGroup:"legs",equipment:"bodyweight",difficulty:"intermediate",sets:3,reps:"8-10",rest:90,calories:15,tip:"Land softly on full foot; step down, don't jump down."},
+  // MOBILITY
+  {id:62,name:"World's Greatest Stretch",muscleGroup:"full body",equipment:"bodyweight",difficulty:"beginner",sets:2,reps:"5 each side",rest:0,calories:3,tip:"Step into lunge, rotate thoracic spine; move fluidly."},
+  {id:63,name:"Hip Flexor Stretch",muscleGroup:"hips",equipment:"bodyweight",difficulty:"beginner",sets:2,reps:"45-60s each",rest:0,calories:2,tip:"Posterior pelvic tilt to deepen stretch; breathe into the hip."},
+  {id:64,name:"Thoracic Rotation",muscleGroup:"back",equipment:"bodyweight",difficulty:"beginner",sets:2,reps:"10 each side",rest:0,calories:2,tip:"Keep lower body still; reach ceiling with top hand."},
+  {id:65,name:"Pigeon Pose",muscleGroup:"hips",equipment:"bodyweight",difficulty:"beginner",sets:2,reps:"60-90s each",rest:0,calories:2,tip:"Square hips to floor; fold forward to deepen glute stretch."},
+  {id:66,name:"Cat-Cow",muscleGroup:"back",equipment:"bodyweight",difficulty:"beginner",sets:2,reps:"10-15",rest:0,calories:2,tip:"Exhale to round (cat); inhale to extend (cow). Slow and deliberate."},
+  {id:67,name:"Jump Rope",muscleGroup:"cardio",equipment:"bodyweight",difficulty:"beginner",sets:3,reps:"60s",rest:30,calories:20,tip:"Stay on balls of feet; keep jumps small and rhythmic."},
+];
+
+// =========================================================
+// STATE
+// =========================================================
+let S = {
+  settings: null,
+  plan: null,
+  theme: 'dark',
+  streak: 0,
+  activeDayTab: 0,
+  pendingRegen: false,
+};
+
+// =========================================================
+// STORAGE
+// =========================================================
+const LS = {
+  get(k) { try { const v=localStorage.getItem(k); return v?JSON.parse(v):null; } catch(e){return null;} },
+  set(k,v) { try { localStorage.setItem(k,JSON.stringify(v)); } catch(e){} },
+};
+
+const TODAY_KEY = () => {
+  const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+};
+const WEEK_START = () => {
+  const d=new Date(); const day=d.getDay(); const diff=d.getDate()-(day===0?6:day-1);
+  const m=new Date(d); m.setDate(diff); return `${m.getFullYear()}-${String(m.getMonth()+1).padStart(2,'0')}-${String(m.getDate()).padStart(2,'0')}`;
+};
+
+function getTodayCompleted() { return LS.get('ff_tracker_'+TODAY_KEY()) || {}; }
+function saveTodayCompleted(obj) { LS.set('ff_tracker_'+TODAY_KEY(), obj); }
+
+// =========================================================
+// THEME
+// =========================================================
+function toggleTheme() {
+  S.theme = S.theme==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',S.theme);
+  document.getElementById('themeBtn').textContent = S.theme==='dark'?'☀':'☾';
+  LS.set('ff_theme',S.theme);
+}
+
+// =========================================================
+// SCROLL
+// =========================================================
+function scrollToSection(id) {
+  const el=document.getElementById(id);
+  if(!el) return;
+  const top=el.getBoundingClientRect().top+window.scrollY-80;
+  window.scrollTo({top,behavior:'smooth'});
+}
+
+// =========================================================
+// SETUP LOGIC
+// =========================================================
+const GOAL_LABELS = {muscle_gain:'Muscle Gain',fat_loss:'Fat Loss',endurance:'Endurance',general:'General Fitness'};
+const EQUIP_LABELS = {bodyweight:'No Equipment',dumbbells:'Dumbbells',gym:'Full Gym'};
+const DIFF_LABELS = {beginner:'Beginner',intermediate:'Intermediate',advanced:'Advanced'};
+const SPLIT_NAMES = {3:'Full Body',4:'Upper / Lower',5:'Push / Pull / Legs',6:'PPL × 2'};
+
+function selectOption(type, value, el) {
+  document.querySelectorAll(`[data-type="${type}"]`).forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  if(!S.settings) S.settings={goal:null,equipment:null,frequency:null,difficulty:null};
+  S.settings[type] = type==='frequency'?parseInt(value):value;
+  updateSummary();
+}
+
+function updateSummary() {
+  const s = S.settings||{};
+  document.getElementById('sumGoal').textContent = s.goal ? GOAL_LABELS[s.goal] : '—';
+  document.getElementById('sumEquip').textContent = s.equipment ? EQUIP_LABELS[s.equipment] : '—';
+  document.getElementById('sumFreq').textContent = s.frequency ? `${s.frequency} days / week` : '—';
+  document.getElementById('sumDiff').textContent = s.difficulty ? DIFF_LABELS[s.difficulty] : '—';
+  document.getElementById('sumSplit').textContent = s.frequency ? SPLIT_NAMES[s.frequency] : '—';
+}
+
+function generatePlan() {
+  const s=S.settings;
+  if(!s||!s.goal||!s.equipment||!s.frequency||!s.difficulty){
+    alert('Please select all options before generating your plan.'); return;
+  }
+  if(S.plan) { openRegenModal(); return; }
+  doGenerate();
+}
+
+function openRegenModal() { document.getElementById('confirmModal').classList.remove('hidden'); }
+function closeModal() { document.getElementById('confirmModal').classList.add('hidden'); }
+function confirmRegen() { closeModal(); doGenerate(); }
+
+function doGenerate() {
+  S.plan = buildWeeklyPlan(S.settings);
+  LS.set('ff_settings', S.settings);
+  LS.set('ff_plan', S.plan);
+  // clear today tracker
+  saveTodayCompleted({});
+  renderAll();
+  updateNavStatus();
+  scrollToSection('planner');
+}
+
+// =========================================================
+// PLAN GENERATOR
+// =========================================================
+const DAY_NAMES = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const DAY_SHORT = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+
+const WORKOUT_DAYS = {3:[0,2,4], 4:[0,1,3,4], 5:[0,1,2,4,5], 6:[0,1,2,3,4,5]};
+
+const SPLIT_DAYS = {
+  3:['Full Body','Full Body','Full Body'],
+  4:['Upper Body','Lower Body','Upper Body','Lower Body'],
+  5:['Push','Pull','Legs','Core & Cardio','Full Body'],
+  6:['Push','Pull','Legs','Push','Pull','Legs'],
+};
+
+const SPLIT_MUSCLES = {
+  'Full Body':['chest','back','legs','core'],
+  'Upper Body':['chest','back','shoulders','biceps','triceps'],
+  'Lower Body':['legs','hamstrings','glutes'],
+  'Push':['chest','shoulders','triceps'],
+  'Pull':['back','biceps'],
+  'Legs':['legs','hamstrings','glutes'],
+  'Core & Cardio':['core','cardio'],
+};
+
+function buildWeeklyPlan(settings) {
+  const freq = settings.frequency;
+  const workDays = WORKOUT_DAYS[freq];
+  const splitTypes = SPLIT_DAYS[freq];
+  const plan = [];
+  let splitIdx = 0;
+  for(let d=0;d<7;d++) {
+    if(workDays.includes(d)) {
+      const dayType = splitTypes[splitIdx++];
+      const exercises = getExercisesForDay(dayType, settings);
+      plan.push({dayIdx:d,dayName:DAY_NAMES[d],dayShort:DAY_SHORT[d],type:dayType,isRest:false,exercises});
+    } else {
+      plan.push({dayIdx:d,dayName:DAY_NAMES[d],dayShort:DAY_SHORT[d],type:'Rest',isRest:true,exercises:[]});
+    }
+  }
+  return plan;
+}
+
+function getExercisesForDay(dayType, settings) {
+  const muscles = SPLIT_MUSCLES[dayType] || ['chest','back','legs'];
+  const equip = settings.equipment;
+  const diff = settings.difficulty;
+  const goal = settings.goal;
+
+  // Equipment filter: bodyweight gets only bw, dumbbells gets bw+db, gym gets all
+  const equipAllowed = equip==='bodyweight'?['bodyweight']:equip==='dumbbells'?['bodyweight','dumbbells']:['bodyweight','dumbbells','gym'];
+
+  // Difficulty filter: include same and one below
+  const diffAllowed = diff==='beginner'?['beginner']:diff==='intermediate'?['beginner','intermediate']:['beginner','intermediate','advanced'];
+
+  let pool = EXERCISES.filter(e =>
+    equipAllowed.includes(e.equipment) &&
+    diffAllowed.includes(e.difficulty) &&
+    muscles.includes(e.muscleGroup)
+  );
+
+  // For fat_loss, include more cardio/full body
+  if(goal==='fat_loss') {
+    const extra = EXERCISES.filter(e=>equipAllowed.includes(e.equipment)&&(e.muscleGroup==='cardio'||e.muscleGroup==='full body')&&!pool.find(p=>p.id===e.id));
+    pool = pool.concat(extra.slice(0,2));
+  }
+  // For muscle_gain, prioritize compound movements (gym/dumbbell)
+  if(goal==='muscle_gain'&&equip!=='bodyweight') {
+    pool.sort((a,b)=>(b.calories-a.calories));
+  }
+
+  // Deduplicate and select up to 5-6 exercises
+  const used = new Set();
+  const result = [];
+  for(const muscle of muscles) {
+    const match = pool.filter(e=>e.muscleGroup===muscle&&!used.has(e.id));
+    if(match.length>0) {
+      // pick first (sorted by priority)
+      const pick = match[0];
+      result.push({...pick});
+      used.add(pick.id);
+      if(result.length>=6) break;
+    }
+  }
+  // Fill to at least 4 if needed
+  if(result.length<4) {
+    for(const e of pool) {
+      if(!used.has(e.id)) { result.push({...e}); used.add(e.id); }
+      if(result.length>=4) break;
+    }
+  }
+  // Adjust sets/reps by goal
+  return result.map(e=>{
+    let ex = {...e};
+    if(goal==='endurance') { ex.sets=4; ex.reps=typeof ex.reps==='string'&&!ex.reps.includes('s')?'15-20':ex.reps; ex.rest=Math.round(ex.rest*0.7); }
+    if(goal==='fat_loss') { ex.rest=Math.round(ex.rest*0.7); }
+    if(goal==='muscle_gain'&&diff!=='beginner') { ex.sets=4; ex.reps=typeof ex.reps==='string'&&!ex.reps.includes('s')&&!ex.reps.includes('min')?'6-8':ex.reps; }
+    return ex;
+  });
+}
+
+// =========================================================
+// PLANNER RENDER
+// =========================================================
+function renderPlanner() {
+  const el=document.getElementById('plannerContent');
+  if(!S.plan) {
+    el.innerHTML=`<div class="no-plan"><p>Complete setup to generate your personalized weekly plan.</p><button class="btn btn-primary" onclick="scrollToSection('setup')">Go to Setup →</button></div>`;
+    return;
+  }
+  const todayDow = (() => { const d=new Date().getDay(); return d===0?6:d-1; })(); // 0=Mon
+  const totalEx = S.plan.reduce((a,d)=>a+d.exercises.length,0);
+  const totalCal = S.plan.reduce((a,d)=>a+d.exercises.reduce((b,e)=>b+(e.calories*e.sets),0),0);
+
+  let tabsHtml = S.plan.map((day,i)=>{
+    const isToday = day.dayIdx===todayDow;
+    const cls = ['day-tab', day.isRest?'rest-day':'has-exercises', isToday?'today-tab':'', i===S.activeDayTab?'active':''].filter(Boolean).join(' ');
+    return `<button class="${cls}" onclick="switchDayTab(${i})">
+      <span class="tab-day">${day.dayShort}${isToday?' ·':''}</span>
+      <span class="tab-type">${day.type}</span>
+      ${!day.isRest?'<span class="tab-dot"></span>':''}
+    </button>`;
+  }).join('');
+
+  let contentHtml = S.plan.map((day,i)=>{
+    const isToday = day.dayIdx===todayDow;
+    const active = i===S.activeDayTab?'active':'';
+    if(day.isRest) {
+      return `<div class="day-content ${active}" id="dayContent${i}">
+        <div class="rest-card">
+          <div class="rest-icon">◌</div>
+          <h3>${day.dayName} — Rest Day</h3>
+          <p>Active recovery, walking, or mobility work recommended.</p>
+        </div>
+      </div>`;
+    }
+    const exCards = day.exercises.map(e=>`
+      <div class="exercise-card">
+        <div class="ex-header">
+          <div class="ex-name">${e.name}</div>
+          <div class="ex-diff diff-${e.difficulty}">${e.difficulty}</div>
+        </div>
+        <div class="ex-muscle">${e.muscleGroup}</div>
+        <div class="ex-stats">
+          <div class="ex-stat"><strong>${e.sets}</strong>Sets</div>
+          <div class="ex-stat"><strong>${e.reps}</strong>Reps</div>
+          <div class="ex-stat"><strong>${e.rest}s</strong>Rest</div>
+          <div class="ex-stat"><strong>~${e.calories*e.sets}</strong>Cal</div>
+        </div>
+        <div class="ex-tip">${e.tip}</div>
+      </div>`).join('');
+
+    const dayCal = day.exercises.reduce((a,e)=>a+(e.calories*e.sets),0);
+    return `<div class="day-content ${active}" id="dayContent${i}">
+      <div class="day-header">
+        <div class="day-title-block">
+          <div class="day-name">${day.dayName}${isToday?' <span style="font-size:0.7rem;color:var(--accent);font-family:\'DM Sans\',sans-serif;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-left:0.75rem">TODAY</span>':''}</div>
+          <div class="day-type">${day.type} — ${day.exercises.length} exercises · ~${dayCal} cal</div>
+        </div>
+        <div class="regen-btn-wrap">
+          <button class="btn btn-outline btn-sm" onclick="scrollToSection('tracker')">Track Today</button>
+          <button class="btn btn-outline btn-sm" onclick="openRegenModal()">↺ Regenerate</button>
+        </div>
+      </div>
+      <div class="exercises-grid">${exCards}</div>
+    </div>`;
+  }).join('');
+
+  el.innerHTML=`
+    <div style="display:flex;gap:2rem;margin-bottom:2rem;flex-wrap:wrap">
+      <div><span class="display" style="font-size:2rem">${S.plan.filter(d=>!d.isRest).length}</span><div class="label" style="margin-top:0.2rem">Workout Days</div></div>
+      <div><span class="display" style="font-size:2rem">${totalEx}</span><div class="label" style="margin-top:0.2rem">Total Exercises</div></div>
+      <div><span class="display" style="font-size:2rem">~${totalCal}</span><div class="label" style="margin-top:0.2rem">Weekly Calories</div></div>
+    </div>
+    <div class="week-tabs" id="weekTabs">${tabsHtml}</div>
+    ${contentHtml}`;
+}
+
+function switchDayTab(idx) {
+  S.activeDayTab=idx;
+  document.querySelectorAll('.day-tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+  document.querySelectorAll('.day-content').forEach((c,i)=>c.classList.toggle('active',i===idx));
+}
+
+// =========================================================
+// LIBRARY RENDER
+// =========================================================
+function renderLibrary() {
+  filterLibrary();
+}
+
+function filterLibrary() {
+  const q=(document.getElementById('searchInput').value||'').toLowerCase().trim();
+  const m=document.getElementById('filterMuscle').value;
+  const eq=document.getElementById('filterEquip').value;
+  const d=document.getElementById('filterDiff').value;
+
+  const filtered = EXERCISES.filter(e=>{
+    if(q&&!e.name.toLowerCase().includes(q)) return false;
+    if(m&&e.muscleGroup!==m) return false;
+    if(eq&&e.equipment!==eq) return false;
+    if(d&&e.difficulty!==d) return false;
+    return true;
+  });
+
+  document.getElementById('libCount').textContent=`Showing ${filtered.length} of ${EXERCISES.length} exercises`;
+
+  const equipIcons = {bodyweight:'BW',dumbbells:'DB',gym:'GYM'};
+  const html = filtered.length===0
+    ? '<div class="no-results">No exercises match your filters.</div>'
+    : filtered.map(e=>`
+      <div class="lib-card">
+        <div class="lib-top">
+          <div class="lib-name">${e.name}</div>
+          <div class="ex-diff diff-${e.difficulty}">${e.difficulty}</div>
+        </div>
+        <div class="lib-muscle">${e.muscleGroup}</div>
+        <div class="lib-meta">
+          <span class="lib-equip-tag">${equipIcons[e.equipment]}</span>
+          <span class="lib-meta-item">${e.sets}×${e.reps}</span>
+          <span class="lib-meta-item">${e.rest}s rest</span>
+          <span class="lib-meta-item">~${e.calories*e.sets} cal</span>
+        </div>
+        <div class="lib-tip">${e.tip}</div>
+      </div>`).join('');
+  document.getElementById('libraryGrid').innerHTML=html;
+}
+
+// =========================================================
+// TRACKER RENDER
+// =========================================================
+function getTodayPlanDay() {
+  if(!S.plan) return null;
+  const dow = (() => { const d=new Date().getDay(); return d===0?6:d-1; })();
+  return S.plan.find(d=>d.dayIdx===dow) || null;
+}
+
+function renderTracker() {
+  const el=document.getElementById('trackerContent');
+  const planDay = getTodayPlanDay();
+  const completed = getTodayCompleted();
+  const now=new Date();
+  const dateStr=now.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+  if(!S.plan) {
+    el.innerHTML=`<div class="rest-tracker"><p class="body-sm">Generate a plan first to start tracking.</p><button class="btn btn-primary" style="margin-top:1.5rem" onclick="scrollToSection('setup')">Set Up Plan</button></div>`;
+    return;
+  }
+
+  if(!planDay||planDay.isRest) {
+    el.innerHTML=`<div class="tracker-header"><div><h3 class="display" style="font-size:1.5rem">Rest Day</h3><div class="today-date">${dateStr}</div></div></div>
+    <div class="rest-tracker">
+      <div style="font-size:2rem;margin-bottom:1rem">◌</div>
+      <div style="font-size:1.1rem;font-weight:600;margin-bottom:0.5rem">Scheduled Rest</div>
+      <p class="body-sm">You've earned it. Use today for active recovery, stretching, or a walk.</p>
+    </div>`;
+    return;
+  }
+
+  const exercises = planDay.exercises;
+  const doneCount = exercises.filter(e=>completed[e.id]).length;
+  const pct = exercises.length>0?Math.round((doneCount/exercises.length)*100):0;
+  const totalCalDone = exercises.filter(e=>completed[e.id]).reduce((a,e)=>a+(e.calories*e.sets),0);
+  const totalCalAll = exercises.reduce((a,e)=>a+(e.calories*e.sets),0);
+
+  const items = exercises.map(e=>{
+    const done = completed[e.id];
+    return `<div class="check-item ${done?'done':''}" onclick="toggleExercise(${e.id})">
+      <div class="check-box">
+        <svg viewBox="0 0 10 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="check-body">
+        <div class="check-name">${e.name}</div>
+        <div class="check-meta">${e.sets} sets × ${e.reps} &nbsp;·&nbsp; ${e.rest}s rest &nbsp;·&nbsp; ~${e.calories*e.sets} cal</div>
+        <div class="check-tip">${e.tip}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  el.innerHTML=`
+    <div class="tracker-header">
+      <div>
+        <h3 class="display" style="font-size:1.5rem">${planDay.type} <span style="color:var(--text3);font-weight:300">— ${planDay.dayName}</span></h3>
+        <div class="today-date">${dateStr}</div>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="resetTracker()">↺ Reset</button>
+    </div>
+    <div class="tracker-progress-bar"><div class="tracker-progress-fill" id="trackerFill" style="width:${pct}%"></div></div>
+    <div class="tracker-summary"><strong>${doneCount} of ${exercises.length}</strong> exercises complete — <strong>${pct}%</strong> done</div>
+    <div class="checklist">${items}</div>
+    <div class="tracker-cals">
+      <div class="tracker-cal-stat"><div class="n">${totalCalDone}</div><div class="l">Calories Burned</div></div>
+      <div class="tracker-cal-stat"><div class="n">${totalCalAll}</div><div class="l">Total Session Cal</div></div>
+      <div class="tracker-cal-stat"><div class="n">${doneCount}</div><div class="l">Exercises Done</div></div>
+    </div>`;
+}
+
+function toggleExercise(id) {
+  const completed = getTodayCompleted();
+  completed[id] = !completed[id];
+  if(!completed[id]) delete completed[id];
+  saveTodayCompleted(completed);
+  updateStreak();
+  renderTracker();
+  renderProgress();
+  renderRecommendations();
+  renderHeroStats();
+}
+
+function resetTracker() {
+  saveTodayCompleted({});
+  renderTracker();
+  renderProgress();
+  renderHeroStats();
+}
+
+// =========================================================
+// STREAK LOGIC
+// =========================================================
+function updateStreak() {
+  const planDay = getTodayPlanDay();
+  if(!planDay||planDay.isRest) return;
+  const completed = getTodayCompleted();
+  const exercises = planDay.exercises;
+  const doneCount = exercises.filter(e=>completed[e.id]).length;
+  const allDone = doneCount===exercises.length&&exercises.length>0;
+
+  const history = LS.get('ff_history')||{};
+  history[TODAY_KEY()] = {done:doneCount, total:exercises.length, isRest:false};
+  LS.set('ff_history',history);
+
+  // recount streak
+  let streak=0;
+  const d=new Date();
+  for(let i=0;i<30;i++) {
+    const key=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const h=history[key];
+    if(h) {
+      if(h.isRest||(h.done>0)) { streak++; d.setDate(d.getDate()-1); continue; }
+    }
+    break;
+  }
+  S.streak=streak;
+  LS.set('ff_streak',streak);
+}
+
+// =========================================================
+// PROGRESS RENDER
+// =========================================================
+function getWeekCompletions() {
+  if(!S.plan) return {done:0,total:0,cals:0};
+  const history = LS.get('ff_history')||{};
+  const dow = (() => { const d=new Date().getDay(); return d===0?6:d-1; })();
+  // week starts Monday
+  const weekStart = new Date();
+  weekStart.setDate(weekStart.getDate()-(dow));
+  let done=0, cals=0;
+  const workoutDays = S.plan.filter(d=>!d.isRest).length;
+  for(let i=0;i<=dow;i++) {
+    const d=new Date(weekStart); d.setDate(d.getDate()+i);
+    const key=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const h=history[key];
+    const planDay=S.plan[i];
+    if(planDay&&!planDay.isRest&&h&&h.done>0) {
+      done++;
+      cals+=planDay.exercises.reduce((a,e)=>a+(e.calories*e.sets),0)*(h.done/Math.max(h.total,1));
+    }
+  }
+  return {done, total:workoutDays, cals:Math.round(cals)};
+}
+
+function renderProgress() {
+  const {done, total, cals} = getWeekCompletions();
+  const freq = S.settings?S.settings.frequency:0;
+  const pct = total>0?Math.round((done/total)*100):0;
+  const circum=515.22;
+  const offset=circum*(1-pct/100);
+
+  const ring=document.getElementById('ringFill');
+  if(ring) { ring.style.strokeDashoffset=offset; }
+  const rp=document.getElementById('ringPct'); if(rp) rp.textContent=pct+'%';
+  const rl=document.getElementById('ringSubLabel'); if(rl) rl.textContent=`${done} of ${total} workouts done`;
+
+  const sc=document.getElementById('statCompleted'); if(sc) sc.textContent=done;
+  const ss=document.getElementById('statStreakBig'); if(ss) ss.textContent=S.streak;
+  const sg=document.getElementById('statGoalDays'); if(sg) sg.textContent=freq||'—';
+  const st=document.getElementById('statCalTotal'); if(st) st.textContent=cals;
+}
+
+// =========================================================
+// RECOMMENDATIONS
+// =========================================================
+function renderRecommendations() {
+  const {done, total} = getWeekCompletions();
+  const settings = S.settings;
+  const recs = [];
+
+  if(!settings) {
+    recs.push({icon:'⚙',title:'Set Up Your Profile',body:'Configure your goal, equipment, and schedule to receive personalized recommendations.',tag:'Get Started'});
+  } else {
+    const missed = total>0?(total-done):0;
+    const todayDow = (() => { const d=new Date().getDay(); return d===0?6:d-1; })();
+
+    if(missed>=2) {
+      recs.push({icon:'⚡',title:'Shorter Session Mode',body:'You\'ve missed a couple of workouts. Consider a focused 20-min session today to rebuild momentum without overwhelm.',tag:'Recovery'});
+    }
+    if(S.streak>=5) {
+      recs.push({icon:'📈',title:'Progressive Overload',body:`Strong streak of ${S.streak} days. Add 5% more weight or 1-2 extra reps per set this week to keep driving adaptation.`,tag:'Progression'});
+    }
+    if(settings.goal==='fat_loss') {
+      recs.push({icon:'🔥',title:'Cardio Circuit',body:'For fat loss, adding 15-20 min of HIIT or a cardio finisher after lifting can significantly increase your caloric burn.',tag:'Fat Loss'});
+    }
+    if(settings.goal==='muscle_gain') {
+      recs.push({icon:'🏋',title:'Compound Lift Priority',body:'Maximize hypertrophy by leading each session with a heavy compound movement (squat, press, deadlift, row) before accessories.',tag:'Muscle Gain'});
+    }
+    if(settings.goal==='endurance') {
+      recs.push({icon:'🫀',title:'Zone 2 Cardio',body:'Incorporate 30-45 minutes of low-intensity steady-state cardio (conversational pace) on alternating days for aerobic base.',tag:'Endurance'});
+    }
+    if(done>=total&&total>0) {
+      recs.push({icon:'✓',title:'Week Complete — Deload',body:'Outstanding consistency. Consider a deload week (50-60% intensity) after 4+ consistent weeks to allow full recovery.',tag:'Recovery'});
+    }
+    recs.push({icon:'💧',title:'Hydration Matters',body:'Aim for 35ml per kg of bodyweight daily. Dehydration as low as 2% can reduce performance measurably.',tag:'Wellness'});
+    recs.push({icon:'😴',title:'Sleep & Recovery',body:'7-9 hours of sleep is where adaptation happens. Growth hormone is primarily released during deep sleep phases.',tag:'Recovery'});
+  }
+
+  const html = recs.slice(0,6).map(r=>`
+    <div class="rec-card">
+      <div class="rec-icon">${r.icon}</div>
+      <div class="rec-title">${r.title}</div>
+      <div class="rec-body">${r.body}</div>
+      <span class="rec-tag">${r.tag}</span>
+    </div>`).join('');
+  document.getElementById('recGrid').innerHTML=html;
+}
+
+// =========================================================
+// HISTORY RENDER
+// =========================================================
+function renderHistory() {
+  const history = LS.get('ff_history')||{};
+  const el=document.getElementById('historyContent');
+
+  // Build last 14 days
+  const days=[];
+  const today=new Date();
+  for(let i=13;i>=0;i--) {
+    const d=new Date(today); d.setDate(d.getDate()-i);
+    const key=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const dayName=DAY_SHORT[d.getDay()===0?6:d.getDay()-1];
+    const h=history[key];
+    const isToday=i===0;
+    // Check if this was a planned workout day
+    const planDow=d.getDay()===0?6:d.getDay()-1;
+    const planDay=S.plan?S.plan.find(p=>p.dayIdx===planDow):null;
+    let status='empty'; // no plan
+    if(planDay) {
+      if(planDay.isRest) status='rest';
+      else if(h&&h.done>0) status='completed';
+      else if(i<0) status='missed';
+      else status='empty';
+    } else if(h&&h.done>0) status='completed';
+
+    days.push({key, dayName, date:d.getDate(), status, isToday, h, planDay});
+  }
+
+  const week1=days.slice(0,7), week2=days.slice(7,14);
+
+  function renderWeek(wdays, label) {
+    const cells=wdays.map(d=>{
+      const cls=['h-day',d.status==='completed'?'completed':d.status==='rest'?'rest':'',d.isToday?'today':''].filter(Boolean).join(' ');
+      return `<div class="${cls}" title="${d.isToday?'Today':d.key}">
+        <span class="h-day-label">${d.dayName}</span>
+        <span class="h-day-num">${d.date}</span>
+      </div>`;
+    }).join('');
+    return `<div class="history-week"><div class="history-week-label">${label}</div><div class="history-days">${cells}</div></div>`;
+  }
+
+  const totalCompleted = days.filter(d=>d.status==='completed').length;
+  const totalRest = days.filter(d=>d.status==='rest').length;
+  const consistency = days.filter(d=>d.planDay&&!d.planDay.isRest).length>0
+    ? Math.round((totalCompleted/Math.max(days.filter(d=>d.planDay&&!d.planDay.isRest).length,1))*100)
+    : 0;
+
+  el.innerHTML=`
+    ${renderWeek(week1,'Last Week')}
+    ${renderWeek(week2,'This Week')}
+    <div class="history-legend">
+      <div class="legend-item"><div class="legend-dot c"></div>Completed</div>
+      <div class="legend-item"><div class="legend-dot r"></div>Rest Day</div>
+      <div class="legend-item"><div class="legend-dot e"></div>No Data</div>
+    </div>
+    <div class="history-totals">
+      <div class="h-total"><div class="h-total-n">${totalCompleted}</div><div class="h-total-l">Workouts (14d)</div></div>
+      <div class="h-total"><div class="h-total-n">${S.streak}</div><div class="h-total-l">Current Streak</div></div>
+      <div class="h-total"><div class="h-total-n">${consistency}%</div><div class="h-total-l">Consistency</div></div>
+      <div class="h-total"><div class="h-total-n">${totalRest}</div><div class="h-total-l">Rest Days</div></div>
+    </div>`;
+}
+
+// =========================================================
+// RECOVERY RENDER
+// =========================================================
+function renderRecovery() {
+  const cards=[
+    {
+      icon:'💧',title:'Hydration',
+      body:'Drink water consistently throughout the day. Add electrolytes on heavy training days to replenish sodium and potassium lost in sweat.',
+      tip:'Target: 35ml per kg bodyweight daily',
+      extra:''
+    },
+    {
+      icon:'🧘',title:'Mobility Work',
+      body:'Spend 10-15 minutes on targeted mobility after each session. Focus on your most-used joints and any areas of tightness.',
+      tip:'Daily habit beats occasional deep sessions',
+      extra:`<ul class="mobility-list">
+        <li>Hip flexor stretch — 60s each side</li>
+        <li>Thoracic rotation — 10 each side</li>
+        <li>World's greatest stretch — 5 each</li>
+        <li>Pigeon pose — 90s each side</li>
+        <li>Cat-cow — 15 slow reps</li>
+      </ul>`
+    },
+    {
+      icon:'◌',title:'Rest Day Protocol',
+      body:'On rest days, aim for low-intensity movement: a 20-30 min walk, light cycling, or swimming. Avoid complete sedentary rest.',
+      tip:'Active recovery accelerates tissue repair',
+      extra:''
+    },
+    {
+      icon:'🌙',title:'Sleep Quality',
+      body:'Sleep is the most powerful recovery tool available. Prioritize 7-9 hours. Keep a consistent sleep/wake schedule, even on weekends.',
+      tip:'Avoid screens 60 min before bed',
+      extra:''
+    },
+    {
+      icon:'🍽',title:'Nutrition Timing',
+      body:'Consume protein within 2 hours post-workout. Aim for 1.6-2.2g of protein per kg bodyweight daily to support muscle repair.',
+      tip:'Spread protein across 4-5 meals for best absorption',
+      extra:''
+    },
+    {
+      icon:'🌡',title:'Manage Fatigue',
+      body:'Track your resting heart rate and sleep quality. Elevated HR + poor sleep often signals accumulated fatigue — take an extra rest day.',
+      tip:'Listen to your body; data confirms what you feel',
+      extra:''
+    },
+  ];
+  document.getElementById('recoveryGrid').innerHTML=cards.map(c=>`
+    <div class="rec-well-card">
+      <div class="well-icon-wrap">${c.icon}</div>
+      <div class="well-title">${c.title}</div>
+      <div class="well-body">${c.body}</div>
+      ${c.extra}
+      <div class="well-tip">${c.tip}</div>
+    </div>`).join('');
+}
+
+// =========================================================
+// HERO STATS UPDATE
+// =========================================================
+function renderHeroStats() {
+  document.getElementById('statStreak').textContent=S.streak;
+  const h=LS.get('ff_history')||{};
+  const total=Object.values(h).filter(v=>v.done>0).length;
+  document.getElementById('statDone').textContent=total;
+}
+
+// =========================================================
+// NAV STATUS
+// =========================================================
+function updateNavStatus() {
+  const el=document.getElementById('navStatus');
+  if(!el) return;
+  if(S.settings&&S.plan) {
+    const g=GOAL_LABELS[S.settings.goal]||'';
+    el.textContent=g;
+    el.style.background='var(--accent-dim)';
+    el.style.color='var(--accent)';
+  } else {
+    el.textContent='Configure';
+  }
+}
+
+// =========================================================
+// RENDER ALL
+// =========================================================
+function renderAll() {
+  renderSetupState();
+  renderPlanner();
+  renderLibrary();
+  renderTracker();
+  renderProgress();
+  renderRecommendations();
+  renderHistory();
+  renderRecovery();
+  renderHeroStats();
+  updateNavStatus();
+}
+
+function renderSetupState() {
+  if(!S.settings) return;
+  const s=S.settings;
+  ['goal','equipment','frequency','difficulty'].forEach(type=>{
+    const val=s[type]?.toString();
+    document.querySelectorAll(`[data-type="${type}"]`).forEach(b=>{
+      b.classList.toggle('active',b.getAttribute('data-value')===val);
+    });
+  });
+  updateSummary();
+}
+
+// =========================================================
+// INIT
+// =========================================================
+function init() {
+  // Load theme
+  S.theme = LS.get('ff_theme')||'dark';
+  document.documentElement.setAttribute('data-theme',S.theme);
+  document.getElementById('themeBtn').textContent = S.theme==='dark'?'☀':'☾';
+
+  // Load data
+  S.settings = LS.get('ff_settings');
+  S.plan = LS.get('ff_plan');
+  S.streak = LS.get('ff_streak')||0;
+
+  // Bind option buttons
+  document.querySelectorAll('.option-btn').forEach(btn=>{
+    btn.addEventListener('click',function(){
+      selectOption(this.getAttribute('data-type'),this.getAttribute('data-value'),this);
+    });
+  });
+
+  // Update history with today if exercises done
+  updateStreak();
+
+  renderAll();
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
